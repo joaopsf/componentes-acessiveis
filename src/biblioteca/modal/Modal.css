@@ -1,0 +1,61 @@
+.tr-modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: var(--tr-camada-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--tr-espaco-4);
+  background: var(--tr-veu);
+  animation: tr-modal-fundo var(--tr-duracao) ease-out;
+}
+.tr-modal {
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--tr-superficie);
+  color: var(--tr-texto);
+  border: 1px solid var(--tr-linha);
+  border-radius: var(--tr-raio-3);
+  box-shadow: var(--tr-sombra-2);
+  padding: var(--tr-espaco-5);
+  animation: tr-modal-entra calc(var(--tr-duracao) * 1.4) var(--tr-curva);
+}
+.tr-modal:focus-visible {
+  outline: 3px solid var(--tr-foco);
+  outline-offset: 2px;
+}
+.tr-modal-titulo {
+  font-size: var(--tr-texto-g);
+  line-height: 1.25;
+  margin: 0 0 var(--tr-espaco-2);
+}
+.tr-modal-descricao {
+  color: var(--tr-texto-2);
+  margin: 0 0 var(--tr-espaco-4);
+}
+
+@keyframes tr-modal-fundo {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes tr-modal-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* No celular o modal vira folha presa embaixo: o polegar alcança os botões. */
+@media (max-width: 480px) {
+  .tr-modal-fundo {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .tr-modal {
+    width: 100%;
+    border-radius: var(--tr-raio-3) var(--tr-raio-3) 0 0;
+    padding-bottom: calc(var(--tr-espaco-5) + env(safe-area-inset-bottom));
+  }
+}

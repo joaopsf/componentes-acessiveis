@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Trama | componentes React acessíveis</title>
+    <meta
+      name="description"
+      content="Biblioteca de componentes React acessíveis feita sem biblioteca de UI: modal, abas, menu, toast, seletor de data, tooltip, accordion e switch, seguindo o WAI-ARIA APG."
+    />
+    <meta name="theme-color" content="#4338ca" />
+    <link rel="icon" href="./favicon.svg" />
+    <script>
+      // Aplica o tema salvo antes da primeira pintura, pra página não piscar no tema errado.
+      try {
+        var t = localStorage.getItem('componentes-acessiveis:tema')
+        if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

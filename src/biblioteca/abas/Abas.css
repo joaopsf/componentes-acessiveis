@@ -1,0 +1,84 @@
+.tr-abas[data-orientacao='vertical'] {
+  display: grid;
+  grid-template-columns: minmax(140px, max-content) 1fr;
+  gap: var(--tr-espaco-4);
+}
+.tr-abas-lista {
+  display: flex;
+  gap: var(--tr-espaco-1);
+  border-bottom: 1px solid var(--tr-linha);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tr-abas[data-orientacao='vertical'] .tr-abas-lista {
+  flex-direction: column;
+  border-bottom: 0;
+  border-right: 1px solid var(--tr-linha);
+  overflow: visible;
+}
+.tr-abas-aba {
+  position: relative;
+  min-height: var(--tr-alvo);
+  padding: 0 var(--tr-espaco-4);
+  border: 0;
+  background: none;
+  color: var(--tr-texto-2);
+  font: 600 var(--tr-texto-p) / 1 var(--tr-fonte);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--tr-raio-1) var(--tr-raio-1) 0 0;
+}
+.tr-abas-aba:hover {
+  color: var(--tr-texto);
+  background: var(--tr-superficie-2);
+}
+.tr-abas-aba[aria-selected='true'] {
+  color: var(--tr-marca);
+}
+/* A aba ativa tem barra, não só cor: quem não distingue cor também vê qual é. */
+.tr-abas-aba[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: var(--tr-espaco-2);
+  right: var(--tr-espaco-2);
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: currentColor;
+}
+.tr-abas[data-orientacao='vertical'] .tr-abas-aba {
+  text-align: left;
+  border-radius: var(--tr-raio-1) 0 0 var(--tr-raio-1);
+}
+.tr-abas[data-orientacao='vertical'] .tr-abas-aba[aria-selected='true']::after {
+  left: auto;
+  right: -1px;
+  top: var(--tr-espaco-2);
+  bottom: var(--tr-espaco-2);
+  width: 3px;
+  height: auto;
+  border-radius: 3px 0 0 3px;
+}
+.tr-abas-aba:focus-visible {
+  outline: 3px solid var(--tr-foco);
+  outline-offset: -3px;
+}
+.tr-abas-aba:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tr-abas-painel {
+  padding: var(--tr-espaco-4) var(--tr-espaco-1);
+  border-radius: var(--tr-raio-1);
+}
+
+@media (max-width: 480px) {
+  .tr-abas[data-orientacao='vertical'] {
+    grid-template-columns: 1fr;
+  }
+  /* Continua em coluna: a orientação anunciada (setas pra cima e pra baixo) tem que bater com a visual. */
+  .tr-abas[data-orientacao='vertical'] .tr-abas-lista {
+    border-right: 0;
+    border-bottom: 1px solid var(--tr-linha);
+  }
+}

@@ -1,0 +1,197 @@
+/*
+  Tokens da Trama. Todo componente lê daqui; nenhum tem cor ou medida fixa.
+  Tema: claro por padrão, escuro pelo sistema, e data-tema="claro|escuro" no <html> força um dos dois.
+  Cada par texto/fundo foi escolhido pra passar de 4.5:1 (a página Tokens mostra o cálculo).
+*/
+:root {
+  --tr-fundo: #f6f5f1;
+  --tr-superficie: #ffffff;
+  --tr-superficie-2: #f0eee8;
+  --tr-linha: #e1ded5;
+  --tr-linha-forte: #8f8b80;
+  --tr-texto: #16171d;
+  --tr-texto-2: #464852;
+  --tr-texto-3: #5f6270;
+  --tr-marca: #4338ca;
+  --tr-marca-forte: #3730a3;
+  --tr-marca-suave: #eceefe;
+  --tr-sobre-marca: #ffffff;
+  --tr-fio: #d9480f;
+  --tr-foco: #4338ca;
+  --tr-sucesso: #1e7a3c;
+  --tr-sucesso-suave: #e6f4ea;
+  --tr-erro: #c0262d;
+  --tr-erro-suave: #fdeced;
+  --tr-aviso: #8a5a00;
+  --tr-aviso-suave: #fff4d6;
+  --tr-veu: rgb(22 23 29 / 0.48);
+  --tr-sombra-1: 0 1px 2px rgb(22 23 29 / 0.06), 0 1px 1px rgb(22 23 29 / 0.04);
+  --tr-sombra-2: 0 12px 32px -8px rgb(22 23 29 / 0.22), 0 2px 6px rgb(22 23 29 / 0.08);
+
+  --tr-fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --tr-fonte-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+  --tr-texto-p: 0.875rem;
+  --tr-texto-m: 1rem;
+  --tr-texto-g: 1.25rem;
+
+  --tr-espaco-1: 0.25rem;
+  --tr-espaco-2: 0.5rem;
+  --tr-espaco-3: 0.75rem;
+  --tr-espaco-4: 1rem;
+  --tr-espaco-5: 1.5rem;
+  --tr-espaco-6: 2rem;
+
+  --tr-raio-1: 6px;
+  --tr-raio-2: 10px;
+  --tr-raio-3: 16px;
+  --tr-alvo: 44px;
+
+  --tr-duracao: 160ms;
+  --tr-curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Popover acima do modal: um menu ou calendário aberto de dentro de um modal precisa ficar por cima dele. */
+  --tr-camada-modal: 50;
+  --tr-camada-popover: 55;
+  --tr-camada-toast: 60;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --tr-fundo: #111218;
+    --tr-superficie: #1a1c24;
+    --tr-superficie-2: #232631;
+    --tr-linha: #2e3240;
+    --tr-linha-forte: #7c8294;
+    --tr-texto: #eceef4;
+    --tr-texto-2: #bcc0cc;
+    --tr-texto-3: #9aa0b0;
+    --tr-marca: #a5b0ff;
+    --tr-marca-forte: #c3caff;
+    --tr-marca-suave: #262a4a;
+    --tr-sobre-marca: #111218;
+    --tr-fio: #ff8a50;
+    --tr-foco: #a5b0ff;
+    --tr-sucesso: #6fd08f;
+    --tr-sucesso-suave: #17301f;
+    --tr-erro: #ff8a8f;
+    --tr-erro-suave: #3a1a1d;
+    --tr-aviso: #f2c15b;
+    --tr-aviso-suave: #33290f;
+    --tr-veu: rgb(0 0 0 / 0.62);
+    --tr-sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --tr-sombra-2: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+}
+
+:root[data-tema='escuro'] {
+  --tr-fundo: #111218;
+  --tr-superficie: #1a1c24;
+  --tr-superficie-2: #232631;
+  --tr-linha: #2e3240;
+  --tr-linha-forte: #7c8294;
+  --tr-texto: #eceef4;
+  --tr-texto-2: #bcc0cc;
+  --tr-texto-3: #9aa0b0;
+  --tr-marca: #a5b0ff;
+  --tr-marca-forte: #c3caff;
+  --tr-marca-suave: #262a4a;
+  --tr-sobre-marca: #111218;
+  --tr-fio: #ff8a50;
+  --tr-foco: #a5b0ff;
+  --tr-sucesso: #6fd08f;
+  --tr-sucesso-suave: #17301f;
+  --tr-erro: #ff8a8f;
+  --tr-erro-suave: #3a1a1d;
+  --tr-aviso: #f2c15b;
+  --tr-aviso-suave: #33290f;
+  --tr-veu: rgb(0 0 0 / 0.62);
+  --tr-sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --tr-sombra-2: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tr-duracao: 0ms;
+  }
+}
+
+/* Peças comuns dos componentes. */
+.tr-portal {
+  display: contents;
+}
+/* Texto só pro leitor de tela. */
+.tr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tr-botao {
+  min-height: var(--tr-alvo);
+  padding: 0 var(--tr-espaco-4);
+  border-radius: var(--tr-raio-2);
+  border: 1px solid var(--tr-linha-forte);
+  background: var(--tr-superficie);
+  color: var(--tr-texto);
+  font: 600 var(--tr-texto-p) / 1 var(--tr-fonte);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tr-espaco-2);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background var(--tr-duracao),
+    border-color var(--tr-duracao);
+}
+.tr-botao:hover {
+  border-color: var(--tr-texto-2);
+  background: var(--tr-superficie-2);
+}
+.tr-botao[data-variante='primario'] {
+  background: var(--tr-marca);
+  border-color: var(--tr-marca);
+  color: var(--tr-sobre-marca);
+}
+.tr-botao[data-variante='primario']:hover {
+  background: var(--tr-marca-forte);
+  border-color: var(--tr-marca-forte);
+}
+.tr-botao[data-variante='perigo'] {
+  background: var(--tr-erro);
+  border-color: var(--tr-erro);
+  color: var(--tr-sobre-marca);
+}
+.tr-botao[data-variante='fantasma'] {
+  border-color: transparent;
+  background: transparent;
+}
+.tr-botao[data-variante='fantasma']:hover {
+  background: var(--tr-superficie-2);
+}
+.tr-botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.tr-botao svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+/* Foco visível igual em todos: anel grosso fora do elemento, que não some em fundo de cor. */
+.tr-foco:focus-visible,
+.tr-botao:focus-visible {
+  outline: 3px solid var(--tr-foco);
+  outline-offset: 2px;
+}

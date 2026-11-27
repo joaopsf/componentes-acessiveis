@@ -1,0 +1,77 @@
+.tr-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--tr-camada-popover);
+  min-width: 200px;
+  max-width: calc(100vw - 16px);
+  max-height: min(360px, calc(100dvh - 16px));
+  overflow: auto;
+  padding: var(--tr-espaco-1);
+  background: var(--tr-superficie);
+  color: var(--tr-texto);
+  border: 1px solid var(--tr-linha);
+  border-radius: var(--tr-raio-2);
+  box-shadow: var(--tr-sombra-2);
+  animation: tr-menu-entra var(--tr-duracao) var(--tr-curva);
+}
+.tr-menu:focus {
+  outline: none;
+}
+.tr-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--tr-espaco-2);
+  min-height: 40px;
+  padding: 0 var(--tr-espaco-3);
+  border-radius: var(--tr-raio-1);
+  font-size: var(--tr-texto-p);
+  cursor: pointer;
+  user-select: none;
+}
+.tr-menu-item svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* O item focado é o ativo, venha o foco do teclado ou do mouse. */
+.tr-menu-item:focus {
+  outline: none;
+  background: var(--tr-marca-suave);
+  color: var(--tr-marca-forte);
+}
+.tr-menu-item:focus-visible {
+  outline: 2px solid var(--tr-foco);
+  outline-offset: -2px;
+}
+.tr-menu-item[aria-disabled='true'] {
+  color: var(--tr-texto-3);
+  cursor: not-allowed;
+}
+.tr-menu-item[aria-disabled='true']:focus {
+  background: var(--tr-superficie-2);
+  color: var(--tr-texto-3);
+}
+.tr-menu-item kbd {
+  margin-left: auto;
+  font: 0.75rem var(--tr-fonte-mono);
+  color: var(--tr-texto-3);
+}
+.tr-menu-separador {
+  border: 0;
+  height: 1px;
+  margin: var(--tr-espaco-1) var(--tr-espaco-2);
+  background: var(--tr-linha);
+}
+
+@keyframes tr-menu-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

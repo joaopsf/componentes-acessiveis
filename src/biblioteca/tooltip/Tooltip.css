@@ -1,0 +1,48 @@
+.tr-tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--tr-camada-toast);
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 6px 10px;
+  border-radius: var(--tr-raio-1);
+  background: var(--tr-texto);
+  color: var(--tr-fundo);
+  font: 500 0.8125rem / 1.4 var(--tr-fonte);
+  box-shadow: var(--tr-sombra-2);
+  animation: tr-tooltip-entra var(--tr-duracao) ease-out;
+}
+.tr-tooltip[hidden] {
+  display: none;
+}
+/* Seta: um quadrado girado que segue a âncora mesmo quando a caixa foi empurrada pra dentro da tela. */
+.tr-tooltip::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.tr-tooltip[data-lado='cima']::after {
+  bottom: -4px;
+  left: calc(var(--tr-seta) - 4px);
+}
+.tr-tooltip[data-lado='baixo']::after {
+  top: -4px;
+  left: calc(var(--tr-seta) - 4px);
+}
+.tr-tooltip[data-lado='esquerda']::after {
+  right: -4px;
+  top: calc(var(--tr-seta) - 4px);
+}
+.tr-tooltip[data-lado='direita']::after {
+  left: -4px;
+  top: calc(var(--tr-seta) - 4px);
+}
+
+@keyframes tr-tooltip-entra {
+  from {
+    opacity: 0;
+  }
+}
