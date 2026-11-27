@@ -706,10 +706,12 @@ kbd {
 /* Celular e tablet: a navegação vira uma faixa rolável embaixo do topo. */
 @media (max-width: 860px) {
   .corpo {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): sem isso a coluna cresce até caber a faixa inteira e a rolagem dela nunca entra */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   .navegacao {
+    min-width: 0;
     position: sticky;
     top: 61px;
     z-index: 15;
